@@ -1,0 +1,32 @@
+{
+    "project_name": "intro_simulation",
+    "start_year": 2010,
+    "end_year": 2020,
+    "resolution": 0.001,
+    "aidb": "../input_database/cbm_defaults_v1.2.8340.362.db",
+    "yield_table": "../input_database/yield.csv",
+    "yield_interval": 10,
+    "classifiers": {
+        "SpeciesCode": {
+            "layer": "../layers/raw/inventory/inventory.shp",
+            "attribute": "SpecCode"
+        },
+        "SiteNumber": {
+            "layer": "../layers/raw/inventory/inventory.shp",
+            "attribute": "SiteNum"
+        }
+    },
+    "layers": {
+        "initial_age": {
+            "layer": "../layers/raw/inventory/inventory.shp",
+            "attribute": "AGE_2010"
+        },
+        "mean_annual_temperature": {
+            "layer": "../layers/raw/inventory/inventory.shp",
+            "attribute": "AnnualTemp"
+        }
+    },
+    "disturbances": {
+        "../layers/raw/disturbances/disturbances.shp": {}
+    }
+}

@@ -29,6 +29,7 @@ if (-Not (Test-Path ".\gcbm_training")) {
 uv --native-tls python install 3.10
 uv python pin 3.10
 uv add --native-tls --refresh `
+    "numpy<2" `
     jupyter `
     matplotlib `
     setup/GDAL-3.4.3-cp310-cp310-win_amd64.whl `

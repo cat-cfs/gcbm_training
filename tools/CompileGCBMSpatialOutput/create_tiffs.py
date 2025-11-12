@@ -153,6 +153,28 @@ def merge_indicator_files(indicator, year, files, output_path, epsg=None):
                     f"NUM_THREADS={int(cpu_count() / 2)}"
                 ])
 
+def run_create_tiffs(args):
+    log_handlers = [
+        StreamHandler()
+    ]
+    
+    if args.log_path:
+        log_path = Path(args.log_path)
+        log_path.mkdir(parents=True, exist_ok=True)
+        log_handlers.append(FileHandler(log_path.joinpath("create_tiffs.log"), mode="w"))
+
+    logging.basicConfig(
+        level=logging.DEBUG, format="%(asctime)s %(message)s",
+        datefmt="%m/%d %H:%M:%S", handlers=log_handlers)
+
+    spatial_output_path = Path(args.indicator_root)
+    output_path = Path(args.output_path)
+    do_cleanup = not args.no_cleanup
+
+    logging.info(f"Processing spatial output from {spatial_output_path} into {output_path}")
+    process_spatial_output(spatial_output_path, output_path, args.epsg, do_cleanup)
+    logging.info("Done")
+
 if __name__ == "__main__":
     gdal.PushErrorHandler("CPLQuietErrorHandler")
 
@@ -164,17 +186,4 @@ if __name__ == "__main__":
     parser.add_argument("--no_cleanup", required=False, help="do not clean up original output files", action="store_true")
     args = parser.parse_args()
 
-    log_path = Path(args.log_path)
-    log_path.mkdir(parents=True, exist_ok=True)
-    logging.basicConfig(level=logging.DEBUG, format="%(asctime)s %(message)s", datefmt="%m/%d %H:%M:%S", handlers=[
-        FileHandler(log_path.joinpath("create_tiffs.log"), mode="w"),
-        StreamHandler()
-    ])
-
-    spatial_output_path = Path(args.indicator_root)
-    output_path = Path(args.output_path)
-    do_cleanup = not args.no_cleanup
-
-    logging.info(f"Processing spatial output from {spatial_output_path} into {output_path}")
-    process_spatial_output(spatial_output_path, output_path, args.epsg, do_cleanup)
-    logging.info("Done")
+    run_create_tiffs(args)

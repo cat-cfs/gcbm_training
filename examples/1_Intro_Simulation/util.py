@@ -76,7 +76,7 @@ def plot_shapefile(shapefile, attributes, ncols=2, concatenate=False):
 
 def plot_rasters(path, ncols=2):
     layers = sorted(
-        list(Path(path).glob("*.tiff")),
+        list(Path(path).glob("*.tiff")) + list(Path(path).glob("*.tif")),
         key=lambda p: (
             int(p.name.split("timestep=")[1].split("-")[0])
             if "timestep" in p.name else 0

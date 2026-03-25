@@ -1,0 +1,40 @@
+{
+    "project_name": "transition_rules",
+    "start_year": 1990,
+    "end_year": 2030,
+    "resolution": 0.01,
+    "aidb": "../input_database/cbm_defaults_v1.2.8340.362.db",
+    "yield_table": "../input_database/yield_curves.csv",
+    "yield_interval": 10,
+    "transition_rules": "../input_database/transition_rules.csv",
+    "classifiers": {
+        "gc_id": {
+            "layer": "../layers/raw/inventory.shp",
+            "attribute": "gc_id"
+        }
+    },
+    "layers": {
+        "initial_age": {
+            "layer": "../layers/raw/inventory.shp",
+            "attribute": "age"
+        },
+        "mean_annual_temperature": 5,
+        "plot_name": {
+            "layer": "../layers/raw/inventory.shp",
+            "attribute": "plot_name",
+            "tags": [
+                "reporting_classifier"
+            ]
+        }
+    },
+    "disturbances": {
+        "../layers/raw/fire_1995.shp": {
+            "regen_delay": "regendelay",
+            "age_after": "age_after",
+            "gc_id": "new_gcid"
+        },
+        "../layers/raw/big_clearcut.shp": {
+            "disturbance_type": "Clearcut harvesting with salvage"
+        }
+    }
+}

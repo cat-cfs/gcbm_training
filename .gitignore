@@ -207,3 +207,9 @@ marimo/_lsp/
 __marimo__/
 processed_output
 gcbm_project
+/examples/1_Intro_Simulation/input_database
+/examples/1_Intro_Simulation/layers/tiled
+/examples/2_Transition_Rules/input_database/gcbm_input.json
+/examples/2_Transition_Rules/input_database/gcbm_input.db
+/examples/2_Transition_Rules/layers/tiled
+/examples/2_Transition_Rules/input_database/gcbmwalltowall_transitions.csv
